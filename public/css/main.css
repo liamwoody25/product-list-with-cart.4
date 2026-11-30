@@ -109,6 +109,7 @@ p {
 span {
   color: #fff;
   font-size: 16px;
+  
 }
 
 .product-price {
@@ -122,6 +123,7 @@ span {
 .input {
   color: var(--qty-btn-color);
   font-size: 24px;
+  font-weight: 700;
 }
 
 .remove-btn {
@@ -319,11 +321,12 @@ body {
 
 
 
+
 /**** order section ****/
 
 .order-modal {
   position: absolute;
-  bottom: 134px;
+  top: 82px;
   background-color: #fff;
   padding: 40px 24px;
   width: 100%;
@@ -351,12 +354,28 @@ body {
   margin: 0;
 }
 
-.confirmed-products-content {
+.confirmed-content {
   background-color: #FCF8F6;
   border-radius: 8px;
   width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
   padding: 24px;
 }
+
+.modal-product-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-total-content {
+  display: flex;
+}
+
+/**** order section ****/
+
 
 
 

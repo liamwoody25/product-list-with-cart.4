@@ -9,12 +9,14 @@ const imageCard = document.querySelectorAll('.product-img');
 const imgCard = document.querySelectorAll('.product-img-tablet')
 const cardImage = document.querySelectorAll('.product-img-desktop')
 const comfirmBtn = document.querySelector('.confirm-order-btn');
-const modalContainer = document.querySelector('.confirmed-products-content');
+const modalContainer = document.querySelector('.confirmed-content');
+const orderContent = document.querySelector('.order-modal')
+
 
 let cart = []
 
 
-
+// this function sends a product 
 function sendProductToCart(name, price, category) {
 
   for (let i = 0; i < cart.length; i+= 1) {
@@ -31,13 +33,13 @@ function sendProductToCart(name, price, category) {
     qty: 1
   }
   cart.push(product)
-
-  
 }
 
 
 
 
+
+// this function adds a product to the cart
 function addProduct() {
   let item = ''
 
@@ -63,6 +65,7 @@ function addProduct() {
   cartImageHolder.style.display = 'none'
   
   updateCart(item)
+  confirmOrder(item)
 }
 
 
@@ -89,9 +92,9 @@ function removeProductFromCart(i) {
 
   // this code removes the cart quantity output number from the cart
   document.getElementById('cart-output').innerText = showQuantity
-
-  
 }
+
+
 
 
 
@@ -110,10 +113,55 @@ function updateCart() {
       <h2>$${totalPrice.toFixed(2)}</h2>
     </div>
   `
+
+  
+
   
   carbonImg.style.display = 'flex'
   comfirmBtn.style.display = 'block'
+}
 
+
+
+
+
+
+// this function is for when the order modal pops up and shows all the product that have been confirmed
+function confirmOrder() {
+  let totalPrice = 0
+ 
+  let modalItem = ''
+
+   for (let i = 0; i < cart.length; i+= 1) {
+    totalPrice += cart[i].price * cart[i].qty
+  } 
+  
+  
+
+  for (let i = 0; i < cart.length; i+= 1) {
+
+    modalItem += `
+      <article class="modal-product-card">
+        <div class="modal-title">
+            <h4>${cart[i].name}</h4>
+          <div class="cart-quantity">
+            <span>${cart[i].qty}x</span>
+            <p>@$ ${cart[i].price}</p>
+          </div>
+        </div>
+         <p class="cart-price">$${(cart[i].price * cart[i].qty).toFixed(2)}</p>
+      </article>
+            `
+    }
+
+
+
+
+  modalContainer.innerHTML = modalItem
+ 
+
+ 
+  console.log('this function works')
 }
 
 
@@ -191,4 +239,8 @@ for (let i = 0; i < deleteBtn.length; i+= 1) {
   })
 }
 
+comfirmBtn.addEventListener('click', function(){
+   orderContent.style.display = 'block'
+  confirmOrder()
+})
 
