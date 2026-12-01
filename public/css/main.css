@@ -393,7 +393,12 @@ body {
 
 .modal-total-content {
   display: flex;
-  
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-total-content > h2 {
+  color: var(--text-color-2);
 }
 
 /**** order section ****/
