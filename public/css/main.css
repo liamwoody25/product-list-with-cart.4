@@ -142,6 +142,18 @@ span {
   font-weight: 600;
   display: none;
   margin-top: 24px;
+  cursor: pointer;
+}
+
+.new-order-btn {
+  padding: 16px 24px;
+  background-color: var(--qty-btn-color);
+  width: 100%;
+  border-radius: 50px;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  margin-top: 40px;
 }
 /**** components ****/
 
@@ -206,6 +218,9 @@ body {
 .card-text-content {
   margin-top: 24px;
 }
+
+/**** product cards ****/
+
 
 
 /**** cart section ****/
@@ -354,6 +369,11 @@ body {
   margin: 0;
 }
 
+.product-modal-img {
+  width: 48px;
+  border-radius: 4px;
+}
+
 .confirmed-content {
   background-color: #FCF8F6;
   border-radius: 8px;
@@ -368,10 +388,12 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 24px;
 }
 
 .modal-total-content {
   display: flex;
+  
 }
 
 /**** order section ****/

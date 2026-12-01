@@ -17,7 +17,7 @@ let cart = []
 
 
 // this function sends a product 
-function sendProductToCart(name, price, category) {
+function sendProductToCart(name, price, category, image) {
 
   for (let i = 0; i < cart.length; i+= 1) {
     if (cart[i].name === name) {
@@ -27,6 +27,7 @@ function sendProductToCart(name, price, category) {
   }
   
   const product = {
+    image: image,
     name: name,
     price: price,
     category: category,
@@ -114,6 +115,12 @@ function updateCart() {
     </div>
   `
 
+  modalContainer.innerHTML += `
+  <div class="modal-total-content">
+    <h4>Order Total</h4>
+    <h2>${totalPrice.toFixed(2)}</h2>
+  </div>
+  `
   
 
   
@@ -128,21 +135,16 @@ function updateCart() {
 
 // this function is for when the order modal pops up and shows all the product that have been confirmed
 function confirmOrder() {
-  let totalPrice = 0
- 
-  let modalItem = ''
 
-   for (let i = 0; i < cart.length; i+= 1) {
-    totalPrice += cart[i].price * cart[i].qty
-  } 
-  
-  
+  let modalItem =''
 
   for (let i = 0; i < cart.length; i+= 1) {
 
     modalItem += `
       <article class="modal-product-card">
+        <img class="product-modal-img" src="${cart[i].image}">
         <div class="modal-title">
+
             <h4>${cart[i].name}</h4>
           <div class="cart-quantity">
             <span>${cart[i].qty}x</span>
@@ -154,10 +156,9 @@ function confirmOrder() {
             `
     }
 
-
-
-
   modalContainer.innerHTML = modalItem
+  
+  
  
 
  
@@ -196,7 +197,8 @@ for (let i = 0; i < itemBtn.length; i += 1) {
     const name = itemBtn[i].dataset.name
     const price = itemBtn[i].dataset.price
     const category = itemBtn[i].dataset.category
-    sendProductToCart(name, price, category)
+    const image = document.querySelectorAll('.product-img-tablet')[i].src
+    sendProductToCart(name, price, category, image)
     addProduct()
   })
 }
@@ -226,7 +228,7 @@ for (let i = 0; i < insertBtn.length; i+= 1) {
     // this code gets the data from the html data attribute
     const name = itemBtn[i].dataset.name
     const price = itemBtn[i].dataset.price
-    sendProductToCart(name, price)
+    sendProductToCart(name, price,)
     addProduct()
   })
 }
@@ -240,7 +242,7 @@ for (let i = 0; i < deleteBtn.length; i+= 1) {
 }
 
 comfirmBtn.addEventListener('click', function(){
-   orderContent.style.display = 'block'
+  orderContent.style.display = 'block'
   confirmOrder()
 })
 
