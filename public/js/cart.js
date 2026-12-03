@@ -49,7 +49,7 @@ function addProduct() {
       <article class="cart-product-card">
           <button aria-label="remove-btn" class="remove-btn"><i class="bi bi-x-circle"></i></button>
         <div class="cart-title">
-          <h4>${cart[i].name}</h4>
+          <h3>${cart[i].name}</h3>
 
         <div class="cart-quantity">
           <span>${cart[i].qty}x</span>
@@ -81,6 +81,7 @@ function removeProductFromCart(i) {
     showQuantity < 0
   }
 
+
   productOutput.innerText = showQuantity
 
   if (showQuantity === 0) {
@@ -109,16 +110,15 @@ function updateCart() {
 
   cartContainer.innerHTML += `
     <div class="cart-total-content">
-      <h4>Order Total</h4>
+      <h3>Order Total</h3>
       <h2>$${totalPrice.toFixed(2)}</h2>
     </div>
   `
 
+
   
   carbonImg.style.display = 'flex'
   comfirmBtn.style.display = 'block'
-  
-  confirmOrder(totalPrice)
 }
 
 
@@ -128,23 +128,32 @@ function updateCart() {
 
 // this function is for when the order modal pops up and shows all the product that have been confirmed
 function confirmOrder() {
-
   
   let modalItem = ''
+
+  let modalPrice = 0
+  
+    for (let i = 0; i < cart.length; i+= 1) {
+    modalPrice += cart[i].price * cart[i].qty
+  }
+
 
   for (let i = 0; i < cart.length; i+= 1) {
 
     modalItem += `
       <article class="modal-product-card">
-        <img class="product-modal-img" src="${cart[i].image}">
+        <div class="modal-item-content">
+          <img class="product-modal-img" src="${cart[i].image}">
         <div class="modal-title">
 
-            <h4>${cart[i].name}</h4>
+            <h3>${cart[i].name}</h3>
           <div class="cart-quantity">
             <span>${cart[i].qty}x</span>
             <p>@$ ${cart[i].price}</p>
           </div>
         </div>
+         
+         </div>
          <p class="cart-price">$${(cart[i].price * cart[i].qty).toFixed(2)}</p>
       </article>
             `
@@ -152,20 +161,17 @@ function confirmOrder() {
 
   modalContainer.innerHTML = modalItem
 
-  let modalPrice = 0
-    for (let i = 0; i < cart.length; i+= 1) {
-    modalPrice += cart[i].price * cart[i].qty
-  }
-
+ 
   modalContainer.innerHTML += `
   <div class="modal-total-content">
-    <h4>Order Total</h4>
+    <h3>Order Total</h3>
     <h2>$${modalPrice.toFixed(2)}</h2>
   </div>
   `
   
   console.log('this function works')
 }
+
 
 
 
@@ -201,7 +207,7 @@ for (let i = 0; i < itemBtn.length; i += 1) {
     const category = itemBtn[i].dataset.category
     const image = document.querySelectorAll('.product-img-tablet')[i].src
     sendProductToCart(name, price, category, image)
-    addProduct()
+    // addProduct()
   })
 }
 
