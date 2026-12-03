@@ -73,7 +73,8 @@ function addProduct() {
 
 
 // this function removes a product from the cart
-function removeProductFromCart(i) {
+function removeProductFromCart(name,i) {
+  const removeBtn = document.querySelectorAll('.bi-x-circle')[i];
   const productOutput = document.querySelectorAll('.quantity-output')[i];
   let showQuantity = Number(productOutput.innerText) - 1;
 
@@ -91,8 +92,31 @@ function removeProductFromCart(i) {
     cardImage[i].style.border = 'none'
   }
 
+
   // this code removes the cart quantity output number from the cart
   document.getElementById('cart-output').innerText = showQuantity
+
+  for (let i = 0; i < cart.length; i += 1) {
+    if (cart[i].name === name) {
+        cart[i].qty -= 1
+      if (cart[i].qty === 0) {
+        cart.splice(i, 1)
+
+      }
+     
+      return 
+      }
+    }
+
+    
+  for (let i = 0; i < removeBtn.length; i += 1) {
+    removeBtn[i].addEventListener('click', function(){
+      console.log('this button works')
+      addProduct()
+    })
+  } 
+    
+    
 }
 
 
@@ -168,8 +192,6 @@ function confirmOrder() {
     <h2>$${modalPrice.toFixed(2)}</h2>
   </div>
   `
-  
-  console.log('this function works')
 }
 
 
@@ -245,7 +267,10 @@ for (let i = 0; i < insertBtn.length; i+= 1) {
 
 for (let i = 0; i < deleteBtn.length; i+= 1) {
   deleteBtn[i].addEventListener('click', function(){
-    removeProductFromCart(i)
+    const name = itemBtn[i].dataset.name
+    removeProductFromCart(name, i)
+    addProduct()
+    // updateCart()
   })
 }
 

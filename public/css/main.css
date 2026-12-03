@@ -505,6 +505,9 @@ body {
 /* cart-section */
 
 
+
+
+
 /**** order section ****/
 
 .order-modal {
@@ -530,6 +533,9 @@ body {
   gap: 16px;
   justify-content: space-between
 }
+
+/**** order section ****/
+
 
 }
 
@@ -599,6 +605,18 @@ body {
   width: 30%;
 }
 
+/* cart-section */
+
+
+/**** order section ****/
+
+.order-modal {
+  position: absolute;
+  top: 366px;
+  left: 425px;
+  width: 43%;
+  border-radius: 12px;
+}
 
   
 }
