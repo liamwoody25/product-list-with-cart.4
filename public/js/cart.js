@@ -90,31 +90,34 @@ function removeProductFromCart(name,i) {
     imageCard[i].style.border = 'none'
     imgCard[i].style.border = 'none'
     cardImage[i].style.border = 'none'
+    
+  } else {
+      
   }
 
 
   // this code removes the cart quantity output number from the cart
   document.getElementById('cart-output').innerText = showQuantity
 
+
+  // this code removes a quatity off the product within the cart and removes it 
   for (let i = 0; i < cart.length; i += 1) {
     if (cart[i].name === name) {
         cart[i].qty -= 1
-      if (cart[i].qty === 0) {
-        cart.splice(i, 1)
-
+        
+    if (cart[i].qty === 0) {
+      cart.splice(i, 1)
+      cartContainer.style.display = 'none'
+      } else {
+        carbonImg.style.display = 'none'
       }
      
       return 
       }
     }
 
-    
-  for (let i = 0; i < removeBtn.length; i += 1) {
-    removeBtn[i].addEventListener('click', function(){
-      console.log('this button works')
-      addProduct()
-    })
-  } 
+
+
     
     
 }
