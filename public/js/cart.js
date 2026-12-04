@@ -108,20 +108,14 @@ function removeProductFromCart(name,i) {
     if (cart[i].qty === 0) {
       cart.splice(i, 1)
       cartContainer.style.display = 'none'
-      
-      } else {
-        
+      cartImageHolder.style.display = 'block'
       }
      
       return 
       }
-      carbonImg.style.display = 'none'
+      
     }
 
-
-
-    
-    
 }
 
 
@@ -148,6 +142,7 @@ function updateCart() {
   
   carbonImg.style.display = 'flex'
   comfirmBtn.style.display = 'block'
+  
 }
 
 
@@ -189,6 +184,7 @@ function confirmOrder() {
     }
 
   modalContainer.innerHTML = modalItem
+  comfirmBtn.styled.display = 'block'
 
  
   modalContainer.innerHTML += `
@@ -237,6 +233,7 @@ for (let i = 0; i < itemBtn.length; i += 1) {
     // addProduct()
   })
 }
+
 
 
 
