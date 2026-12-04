@@ -10,7 +10,7 @@ const imgCard = document.querySelectorAll('.product-img-tablet')
 const cardImage = document.querySelectorAll('.product-img-desktop')
 const comfirmBtn = document.querySelector('.confirm-order-btn');
 const modalContainer = document.querySelector('.confirmed-content');
-const orderContent = document.querySelector('.order-modal')
+const orderContent = document.getElementById('order-modal')
 
 
 let cart = []
@@ -108,12 +108,14 @@ function removeProductFromCart(name,i) {
     if (cart[i].qty === 0) {
       cart.splice(i, 1)
       cartContainer.style.display = 'none'
+      
       } else {
-        carbonImg.style.display = 'none'
+        
       }
      
       return 
       }
+      carbonImg.style.display = 'none'
     }
 
 
@@ -279,6 +281,7 @@ for (let i = 0; i < deleteBtn.length; i+= 1) {
 
 comfirmBtn.addEventListener('click', function(){
   orderContent.style.display = 'block'
+  orderContent.showModal()
   confirmOrder()
 })
 

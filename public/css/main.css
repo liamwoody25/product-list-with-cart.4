@@ -347,13 +347,16 @@ body {
 
 /**** order section ****/
 
-.order-modal {
+#order-modal {
   position: absolute;
-  top: 82px;
+  top: 110px;
   background-color: #fff;
   padding: 40px 24px;
   width: 100%;
   display: none;
+  overflow: visible;
+  border: none;
+  margin: auto;
 }
 
 .order-header {
@@ -510,12 +513,14 @@ body {
 
 /**** order section ****/
 
-.order-modal {
+#order-modal {
   padding: 40px;
   position: absolute;
   top: 512px;
   width: 90%;
 }
+
+
 
 .order-header {
   display: flex;
@@ -610,12 +615,17 @@ body {
 
 /**** order section ****/
 
-.order-modal {
+#order-modal {
   position: absolute;
   top: 366px;
-  left: 425px;
   width: 43%;
   border-radius: 12px;
+  border: none;
+  margin: auto;
+}
+
+#order-modal::backdrop {
+  background-color: #00000550;
 }
 
   
